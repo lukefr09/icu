@@ -2,7 +2,7 @@ Name: icu
 URL: https://github.com/unicode-org/icu
 Version: 78-2
 CPEPrefix: cpe:/a:icu-project:international_components_for_unicode:78.2
-License: MIT
+License: MIT, BSD-2-Clause, BSD-3-Clause, HPND-sell-variant, ICU, MIT-0, NAIST-2003, Unicode-3.0
 License File: LICENSE
 Security Critical: yes
 Update Mechanism: Manual (https://crbug.com/494114589)
@@ -284,3 +284,15 @@ D. Local Modifications
   - https://unicode-org.atlassian.net/browse/ICU-23537
   - https://github.com/unicode-org/icu/pull/4243
   - https://crbug.com/565133743
+
+16. Limit maximum formatted digits in NumberFormatterImpl.
+  - patches/number_max_digits.patch
+  - https://unicode-org.atlassian.net/browse/ICU-23144
+  - https://github.com/unicode-org/icu/pull/4076
+  - https://crbug.com/567827593
+
+17. Return early in NumberRangeFormatterImpl::formatRange on failure.
+  - patches/numrange_impl.patch
+  - https://unicode-org.atlassian.net/browse/ICU-23539
+  - https://github.com/unicode-org/icu/pull/4264
+  - https://crbug.com/567827593
