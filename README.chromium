@@ -315,3 +315,10 @@ D. Local Modifications
   - https://unicode-org.atlassian.net/browse/ICU-23604
   - https://github.com/unicode-org/icu/pull/4345
   - https://crbug.com/573288374
+
+21. Disable ICU4C transliteration and exclude translit data bundles.
+  - Define UCONFIG_NO_TRANSLITERATION=1 and omit translit implementation sources
+    in BUILD.gn (for non-Fuchsia-tree builds), and set "translit": { "filterType": "exclude" } in
+    filters/{common,chromeos,android,ios,cast}.json now that
+    base::i18n::Transliterator uses ICU4X.
+  - https://crbug.com/388821484

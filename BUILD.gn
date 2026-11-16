@@ -54,6 +54,12 @@ config("icu_config") {
     "U_ENABLE_RESOURCE_TRACING=0",
   ]
 
+  if (!icu_is_in_fuchsia) {
+    # Chromium migrated base::i18n::Transliterator to ICU4X
+    # (crbug.com/388821484).
+    defines += [ "UCONFIG_NO_TRANSLITERATION=1" ]
+  }
+
   if (!is_component_build) {
     defines += [ "U_STATIC_IMPLEMENTATION" ]
   }
@@ -126,7 +132,8 @@ config("icu_code") {
       # putil.cpp contains unused variables when building for iOS simulators.
       "-Wno-unused-variable",
 
-      # Required for uversion.h putting a using namespace directive in the header.
+      # Required for uversion.h putting a using namespace directive in the
+      # header.
       "-Wno-header-hygiene",
 
       # ICU has decided not to fix this warning as doing so would break its
@@ -253,8 +260,9 @@ template("generate_icu_component") {
           base_output_name = invoker.output_name
         }
 
-        # Fuchsia puts its own libicu*.so in /system/lib where we need to put our
-        # .so when doing component builds, so we need to give this a different name.
+        # Fuchsia puts its own libicu*.so in /system/lib where we need to put
+        # our .so when doing component builds, so we need to give this a
+        # different name.
         output_name = "${base_output_name}_cr${fuchsia_output_name_postfix}"
       } else {
         assert(fuchsia_output_name_postfix == "")
@@ -313,6 +321,62 @@ template("generate_icui18n") {
                            ])
 
     sources = icu18n_sources
+    if (!icu_is_in_fuchsia) {
+      sources -= [
+        "source/i18n/anytrans.cpp",
+        "source/i18n/anytrans.h",
+        "source/i18n/brktrans.cpp",
+        "source/i18n/brktrans.h",
+        "source/i18n/casetrn.cpp",
+        "source/i18n/casetrn.h",
+        "source/i18n/cpdtrans.cpp",
+        "source/i18n/cpdtrans.h",
+        "source/i18n/esctrn.cpp",
+        "source/i18n/esctrn.h",
+        "source/i18n/funcrepl.cpp",
+        "source/i18n/funcrepl.h",
+        "source/i18n/name2uni.cpp",
+        "source/i18n/name2uni.h",
+        "source/i18n/nortrans.cpp",
+        "source/i18n/nortrans.h",
+        "source/i18n/nultrans.cpp",
+        "source/i18n/nultrans.h",
+        "source/i18n/quant.cpp",
+        "source/i18n/quant.h",
+        "source/i18n/rbt.cpp",
+        "source/i18n/rbt.h",
+        "source/i18n/rbt_data.cpp",
+        "source/i18n/rbt_data.h",
+        "source/i18n/rbt_pars.cpp",
+        "source/i18n/rbt_pars.h",
+        "source/i18n/rbt_rule.cpp",
+        "source/i18n/rbt_rule.h",
+        "source/i18n/rbt_set.cpp",
+        "source/i18n/rbt_set.h",
+        "source/i18n/remtrans.cpp",
+        "source/i18n/remtrans.h",
+        "source/i18n/strmatch.cpp",
+        "source/i18n/strmatch.h",
+        "source/i18n/strrepl.cpp",
+        "source/i18n/strrepl.h",
+        "source/i18n/titletrn.cpp",
+        "source/i18n/titletrn.h",
+        "source/i18n/tolowtrn.cpp",
+        "source/i18n/tolowtrn.h",
+        "source/i18n/toupptrn.cpp",
+        "source/i18n/toupptrn.h",
+        "source/i18n/translit.cpp",
+        "source/i18n/transreg.cpp",
+        "source/i18n/transreg.h",
+        "source/i18n/tridpars.cpp",
+        "source/i18n/tridpars.h",
+        "source/i18n/unesctrn.cpp",
+        "source/i18n/unesctrn.h",
+        "source/i18n/uni2name.cpp",
+        "source/i18n/uni2name.h",
+        "source/i18n/utrans.cpp",
+      ]
+    }
     public = icu18n_public
 
     defines = [ "U_I18N_IMPLEMENTATION" ]
@@ -501,6 +565,7 @@ if (icu_use_data_file) {
     data_assembly = "$target_gen_dir/${data_bundle_prefix}_dat.S"
   }
   inline_data_assembly = "$target_gen_dir/${data_bundle_prefix}_dat.cc"
+
   action("make_data_assembly") {
     if (current_cpu == "wasm") {
       # See scripts/make_data_cpp.py for details on building ICU for wasm.
