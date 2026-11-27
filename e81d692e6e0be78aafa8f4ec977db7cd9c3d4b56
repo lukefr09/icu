@@ -104,6 +104,42 @@
       "parentUuid": "26ff44bf_e2c8e604",
       "revId": "e81d692e6e0be78aafa8f4ec977db7cd9c3d4b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eab1f81_33804f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175129
+      },
+      "writtenOn": "2026-11-27T09:09:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd24800b_6f56e8ed",
+      "revId": "e81d692e6e0be78aafa8f4ec977db7cd9c3d4b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51734f8_18399149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175129
+      },
+      "writtenOn": "2026-11-27T09:09:29Z",
+      "side": 1,
+      "message": "yes indeed, 2026f doesn\u0027t seem to be relevant to the requirement for Canada DST sync, and we plan to do what was done e.g. for CfM M-150, i.e. go to 2026e for this ChromeOS LST support branch.",
+      "parentUuid": "d4622b0f_d222e876",
+      "revId": "e81d692e6e0be78aafa8f4ec977db7cd9c3d4b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
